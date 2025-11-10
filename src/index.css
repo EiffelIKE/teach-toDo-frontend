@@ -1,11 +1,15 @@
 :root {
+  --bg-page-color: #111113;
+  --bg-card-container: #242424;
+  --border-color: #3d4349;
+  --danger-color: #f31260;
+  --info-color: #005bc4;
+  --success-color: #17c964;
+  --header-height: 5.72rem;
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -13,57 +17,236 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* === RESET CSS BASE === */
+/* 1. Usa un box-sizing más predecible */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Elimina márgenes por defecto */
+* {
+  margin: 0;
+  padding: 0;
+}
+
 body {
   margin: 0;
-  display: grid;
-  place-items: center;
+  background-color: var(--bg-page-color);
   min-width: 320px;
   min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+/* 4. Hereda fuentes para formularios */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 6. Asegura altura completa del body */
+html,
+body,
+#root {
+  height: 100%;
+  width: 100vw;
+  overflow: auto;
+  scroll-behavior: smooth;
+}
+
+/* 11. Previene saltos de scroll en root containers */
+#root,
+#__next {
+  isolation: isolate;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: calc(var(--header-height) + 2rem);
+}
+
+.text-center {
+  text-align: center;
 }
 
 .container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 2em;
+  width: 100%;
+  margin-inline: auto;
+  padding: 1rem;
 }
 
-.card {
-  max-width: 540px;
-  margin: 1em;
-  padding: 1.5em;
+@media (min-width: 40rem) {
+  .container {
+    max-width: 40rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .container {
+    max-width: 48rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .container {
+    max-width: 64rem;
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  .container {
+    max-width: 80rem;
+    padding: 1.5rem 3rem;
+  }
+}
+
+.header-app {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  width: 100%;
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(1rem);
+  background-color: #111113a6;
+}
+
+.logo-container {
   display: flex;
-  flex-direction: column;
-  gap: 1em;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
 }
 
-.button.primary {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+.title {
+  font-weight: 600;
+  font-size: 2rem;
+}
+
+.flex {
+  display: flex;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.button {
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   cursor: pointer;
-  transition: border-color 0.25s;
 }
-.button.primary:hover {
-  border-color: #646cff;
+
+.outlined {
+  border: 2px solid;
+  border-color: var(--border-color);
+  background-color: transparent;
 }
-.button.primary:focus,
-.button.primary:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+
+.danger-outlined {
+  border: 2px solid var(--danger-color);
+  background-color: transparent;
+}
+
+.danger {
+  color: var(--danger-color);
+}
+
+.info {
+  color: var(--info-color);
+}
+
+.success {
+  color: var(--success-color);
+}
+
+.line-clamp {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.todo-card {
+  background-color: var(--bg-card-container);
+  border: 1px solid var(--border-color);
+  border-radius: 0.8rem;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-basis: calc(50% - 1rem);
+  @media (max-width: 48rem) {
+    flex-basis: fill;
+  }
+}
+.todo-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.ghost {
+  background-color: transparent;
+  border: 0;
+}
+
+.todo-card-title {
+}
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  @media (max-width: 48rem) {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+.todo-action {
+  padding: 0.5rem;
+}
+
+.todo-card-text-container {
+  display: flex;
+  flex-direction: column;
+  width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.todo-card-notes {
+  font-size: 0.8rem;
+  position: relative;
+  padding-left: 1rem;
+}
+
+.todo-card-note-start {
+  border-radius: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--info-color);
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
 }
 
 @media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  .button.primary {
-    background-color: #f9f9f9;
-  }
 }
