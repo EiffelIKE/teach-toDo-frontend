@@ -3,124 +3,13 @@ import {
   MdAutoDelete,
   MdOutlineAdd,
   MdDoneAll,
-  MdDelete,
   MdDeleteForever,
   MdEdit,
 } from "react-icons/md";
 import { RiProgress1Line } from "react-icons/ri";
 
 import "./loader.css";
-
-const toDoList = [
-  {
-    id: "asdfasdfasdf",
-    title: "New todo now",
-    completed: false,
-    notes: "Do before monday",
-  },
-  {
-    id: "asdfasdfasdf2",
-    title: "Go to shooping",
-    completed: true,
-    notes: "Do before thursday. Buy some milk",
-  },
-  {
-    id: "asdfasdfasdf",
-    title: "New todo now",
-    completed: false,
-    notes: "Do before monday",
-  },
-  {
-    id: "asdfasdfasdf2",
-    title: "Go to shooping",
-    completed: true,
-    notes: "Do before thursday. Buy some milk",
-  },
-  {
-    id: "asdfasdfasdf",
-    title: "New todo now",
-    completed: false,
-    notes: "Do before monday",
-  },
-  {
-    id: "asdfasdfasdf2",
-    title: "Go to shooping",
-    completed: true,
-    notes: "Do before thursday. Buy some milk",
-  },
-  {
-    id: "asdfasdfasdf",
-    title: "New todo now",
-    completed: false,
-    notes: "Do before monday",
-  },
-  {
-    id: "asdfasdfasdf2",
-    title: "Go to shooping",
-    completed: true,
-    notes: "Do before thursday. Buy some milk",
-  },
-  {
-    id: "asdfasdfasdf",
-    title: "New todo now",
-    completed: false,
-    notes: "Do before monday",
-  },
-  {
-    id: "asdfasdfasdf2",
-    title: "Go to shooping",
-    completed: true,
-    notes: "Do before thursday. Buy some milk",
-  },
-  {
-    id: "asdfasdfasdf",
-    title: "New todo now",
-    completed: false,
-    notes: "Do before monday",
-  },
-  {
-    id: "asdfasdfasdf2",
-    title: "Go to shooping",
-    completed: true,
-    notes: "Do before thursday. Buy some milk",
-  },
-  {
-    id: "asdfasdfasdf",
-    title: "New todo now",
-    completed: false,
-    notes: "Do before monday",
-  },
-  {
-    id: "asdfasdfasdf2",
-    title: "Go to shooping",
-    completed: true,
-    notes: "Do before thursday. Buy some milk",
-  },
-  {
-    id: "asdfasdfasdf",
-    title: "New todo now",
-    completed: false,
-    notes: "Do before monday",
-  },
-  {
-    id: "asdfasdfasdf2",
-    title: "Go to shooping",
-    completed: true,
-    notes: "Do before thursday. Buy some milk",
-  },
-  {
-    id: "asdfasdfasdf",
-    title: "New todo now",
-    completed: false,
-    notes: "Do before monday",
-  },
-  {
-    id: "asdfasdfasdf2",
-    title: "Go to shooping",
-    completed: true,
-    notes: "Do before thursday. Buy some milk",
-  },
-];
+import { toDoListMKock } from "./mocks/todoListMock";
 
 function App() {
   return (
@@ -147,17 +36,15 @@ function App() {
         <h1 className="title text-center">Your To-Do list:</h1>
         <div className="container">
           <div className="cards-container">
-            {[...toDoList, ...toDoList].map((toDo) => {
+            {toDoListMKock.map((toDo) => {
               const { id, title, completed, notes } = toDo;
               return (
                 <div key={id} className="todo-card">
                   <div className="todo-card-text-container">
-                    <p className="todo-card-title line-clamp">
-                      {title} asdf asdf asdf a sdf asdf asdf asdf asdf sad
-                    </p>
+                    <p className="todo-card-title line-clamp">{title}</p>
                     <p className="todo-card-notes line-clamp ">
-                      <div className="todo-card-note-start" /> {notes} asdasd
-                      asdasd asd asd asd asd asd asd asd as asd ad
+                      <div className="todo-card-note-start" />
+                      {notes}
                     </p>
                   </div>
                   <div className="todo-card-actions">
